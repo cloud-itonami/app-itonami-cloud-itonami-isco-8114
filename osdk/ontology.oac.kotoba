@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8114
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mineralplantcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8114")
+  (:iri-base "https://itonami.cloud/ns/mineral-plant-coordination#")
+
+  (class :mineral-plant-coordination/MineralPlantCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/crewId)
+    (:required [:mineral-plant-coordination/crewId :mineral-plant-coordination/crewName :mineral-plant-coordination/shiftStart :mineral-plant-coordination/shiftEnd :mineral-plant-coordination/operatorCount :mineral-plant-coordination/activeStatus])
+    (:invariant "A governor decision must never approve a schedule with safetyScore below 0.85 or qualityScore below 0.90.")
+    (:meaning "governor"))
+
+  (class :mineral-plant-coordination/PlantSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/scheduleId)
+    (:required [:mineral-plant-coordination/scheduleId :mineral-plant-coordination/plantZone :mineral-plant-coordination/productionTarget :mineral-plant-coordination/scheduledStart :mineral-plant-coordination/scheduledEnd :mineral-plant-coordination/governorApproved :mineral-plant-coordination/crewId :mineral-plant-coordination/decisionId])
+    (:invariant "An actor run must traverse :intake -> :advise -> :govern -> :decide in strict order; no stage may be skipped.")
+    (:meaning "actor"))
+
+  (class :mineral-plant-coordination/LogisticsOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/orderId)
+    (:required [:mineral-plant-coordination/orderId :mineral-plant-coordination/materialType :mineral-plant-coordination/quantityTonnes :mineral-plant-coordination/dispatchDate :mineral-plant-coordination/transportMode :mineral-plant-coordination/fulfilled :mineral-plant-coordination/scheduleId])
+    (:invariant "An advisor recommendation must include a production feasibility assessment before the :govern stage is entered.")
+    (:meaning "advisor"))
+
+  (class :mineral-plant-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/decisionId)
+    (:required [:mineral-plant-coordination/decisionId :mineral-plant-coordination/decisionOutcome :mineral-plant-coordination/governorTimestamp :mineral-plant-coordination/safetyScore :mineral-plant-coordination/qualityScore :mineral-plant-coordination/continuityScore :mineral-plant-coordination/runId])
+    (:invariant "All crew, schedule, and logistics records must be persisted in the store before any governor decision is committed.")
+    (:meaning "store"))
+
+  (class :mineral-plant-coordination/CoordinationActorRun
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/runId)
+    (:required [:mineral-plant-coordination/runId :mineral-plant-coordination/currentState :mineral-plant-coordination/startedAt :mineral-plant-coordination/completedAt :mineral-plant-coordination/commitOk :mineral-plant-coordination/appRequested :mineral-plant-coordination/measurementId])
+    (:invariant "A governor decision must reference at least one PhysicalAiMeasurement within the preceding 24 hours.")
+    (:meaning "evidence"))
+
+  (class :mineral-plant-coordination/PhysicalAiMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:mineral-plant-coordination/DomainGovernedArtifact])
+    (:primary-key :mineral-plant-coordination/measurementId)
+    (:required [:mineral-plant-coordination/measurementId :mineral-plant-coordination/sensorZone :mineral-plant-coordination/vibrationHz :mineral-plant-coordination/temperatureCelsius :mineral-plant-coordination/measuredAt :mineral-plant-coordination/anomalyFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measurement record produced by the physai_measure.py script for plant physics monitoring."))
+
+  (relation :mineral-plant-coordination/crewAssignedToSchedule
+    (:from :mineral-plant-coordination/MineralPlantCrew)
+    (:to :mineral-plant-coordination/PlantSchedule)
+    (:foreign-key :mineral-plant-coordination/crewId))
+
+  (relation :mineral-plant-coordination/scheduleDrivesLogistics
+    (:from :mineral-plant-coordination/PlantSchedule)
+    (:to :mineral-plant-coordination/LogisticsOrder)
+    (:foreign-key :mineral-plant-coordination/scheduleId))
+
+  (relation :mineral-plant-coordination/actorRunProducesDecision
+    (:from :mineral-plant-coordination/CoordinationActorRun)
+    (:to :mineral-plant-coordination/GovernorDecision)
+    (:foreign-key :mineral-plant-coordination/runId))
+
+  (relation :mineral-plant-coordination/decisionGovernsSchedule
+    (:from :mineral-plant-coordination/GovernorDecision)
+    (:to :mineral-plant-coordination/PlantSchedule)
+    (:foreign-key :mineral-plant-coordination/decisionId))
+
+  (relation :mineral-plant-coordination/measurementFeedsActorRun
+    (:from :mineral-plant-coordination/PhysicalAiMeasurement)
+    (:to :mineral-plant-coordination/CoordinationActorRun)
+    (:foreign-key :mineral-plant-coordination/measurementId))
+
+  (action :mineral-plant-coordination/approve-plant-schedule
+    (:target :mineral-plant-coordination/PlantSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets governorApproved to true on a plant schedule after governor review passes."))
+
+  (action :mineral-plant-coordination/dispatch-logistics-order
+    (:target :mineral-plant-coordination/LogisticsOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a logistics order as fulfilled and records the dispatch event."))
+
+  (action :mineral-plant-coordination/start-coordination-run
+    (:target :mineral-plant-coordination/CoordinationActorRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new MineralPlantCoordActor state-graph run at the :intake stage."))
+
+  (action :mineral-plant-coordination/flag-physical-anomaly
+    (:target :mineral-plant-coordination/PhysicalAiMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the anomalyFlag to true on a measurement record for escalation."))
+
+  (action :mineral-plant-coordination/deactivate-crew-shift
+    (:target :mineral-plant-coordination/MineralPlantCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets activeStatus to false, closing out the crew's current shift."))
+
+)
