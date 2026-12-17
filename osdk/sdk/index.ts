@@ -1,22 +1,16 @@
-export {
-  approvePlantSchedule,
-  deactivateCrewShift,
-  dispatchLogisticsOrder,
-  flagPhysicalAnomaly,
-  startCoordinationRun,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CoordinationActorRun,
-  GovernorDecision,
-  LogisticsOrder,
-  MineralPlantCrew,
-  PhysicalAiMeasurement,
-  PlantSchedule,
+  RepositoryAnchor,
+  Isco8114ConceptNode,
+  Isco8114CrosswalkEdge,
+  Isco8114Receipt,
+  Isco8114SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

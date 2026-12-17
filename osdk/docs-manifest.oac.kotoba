@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isco-8114
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isco8114.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8114")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 695)
+    (:md/sha256 "294383bf89d261922f033428c6b0e0db0192815e078c28532ecfbe993742a7b6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1074)
+    (:md/sha256 "7d168c14b494f0627bdef3abbe536f748826948181b2008396e3177f530e4d0d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1559)
+    (:md/sha256 "8d63e25ac61366db5d0b272f49ef1db381b6ecd5c666c6ff371ed7b11c1c793c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4367)
+    (:md/sha256 "4af72a4805c6871b8ed5523454aeb1d58ae72d0b3cbd90cdb943a7071113cb54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1510)
+    (:md/sha256 "947a836cdc6e9ec577651cce4e46ca97cd53ed73e41cadc94fdf36a98f4fb19d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 1466)
+    (:md/sha256 "8eb68f2ed679aff1ef96a7015f5139f4758ce614511a8123836fea3e205325d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 1469)
+    (:md/sha256 "2487927a3dc7675e678482cae0122d8a878f3d5d8a339487b15c781f4afe07cf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "hermes/profiles/physai-isco-8114/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 5645)
+    (:md/sha256 "703aaa5c13b5b503f6bf231f8a29a94566dcf85feaa4bb9c56b7c133e99d36ee"))
+
+)

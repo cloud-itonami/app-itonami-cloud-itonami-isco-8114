@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8114" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-811-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.mineralplantcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8114" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8114" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Mineral Products Plant Scheduling & Logistics Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 8114 (Cement, Stone and Other Mineral Products Machine Operators) covering plant scheduling, crew management, logistics coordination, and governor-gated decision governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/mineral-plant-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8114 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8114: cloud-itonami-isco-8114" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8114ToRepositoryAnchor",
+    "fromObject": "Isco8114SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8114ToCanonicalParent",
+    "fromObject": "Isco8114SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8114-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MineralPlantCrew": "crewId",
-  "PlantSchedule": "scheduleId",
-  "LogisticsOrder": "orderId",
-  "GovernorDecision": "decisionId",
-  "CoordinationActorRun": "runId",
-  "PhysicalAiMeasurement": "measurementId"
+  "Isco8114SchemeEntry": "schemeEntryId",
+  "Isco8114ConceptNode": "conceptNodeId",
+  "Isco8114CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8114Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-plant-schedule": {
-    "objectType": "PlantSchedule",
-    "primaryKey": "scheduleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8114SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "dispatch-logistics-order": {
-    "objectType": "LogisticsOrder",
-    "primaryKey": "orderId"
+  "register-concept-node": {
+    "objectType": "Isco8114ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "start-coordination-run": {
-    "objectType": "CoordinationActorRun",
-    "primaryKey": "runId"
-  },
-  "flag-physical-anomaly": {
-    "objectType": "PhysicalAiMeasurement",
-    "primaryKey": "measurementId"
-  },
-  "deactivate-crew-shift": {
-    "objectType": "MineralPlantCrew",
-    "primaryKey": "crewId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8114CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
