@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlantSchedule } from './PlantSchedule.js';
+import type { Isco8114ConceptNode } from './Isco8114ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MineralPlantCrew {
+export namespace Isco8114CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewId'
-    | 'crewName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorCount'
-    | 'shiftEnd'
-    | 'shiftStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedSchedules: PlantSchedule.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8114ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,9 @@ export namespace MineralPlantCrew {
     /**
      *   property status: active
      *
-     *   display name: 'CrewId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace MineralPlantCrew {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorCount'
+     *   display name: 'MappingRelation'
      */
-    readonly operatorCount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace MineralPlantCrew {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MineralPlantCrew, MineralPlantCrew.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8114CrosswalkEdge, Isco8114CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineralPlantCrew.Props = keyof MineralPlantCrew.Props,
-  > = $Osdk.Instance<MineralPlantCrew, OPTIONS, K>;
+    K extends keyof Isco8114CrosswalkEdge.Props = keyof Isco8114CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8114CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MineralPlantCrew.Props = keyof MineralPlantCrew.Props,
+    K extends keyof Isco8114CrosswalkEdge.Props = keyof Isco8114CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MineralPlantCrew extends $ObjectTypeDefinition {
+export interface Isco8114CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MineralPlantCrew';
-  primaryKeyApiName: 'crewId';
+  apiName: 'Isco8114CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MineralPlantCrew.ObjectSet;
-    props: MineralPlantCrew.Props;
-    linksType: MineralPlantCrew.Links;
-    strictProps: MineralPlantCrew.StrictProps;
-    requiredProps: 'crewId';
-    apiName: 'MineralPlantCrew';
-    description: 'A crew of machine operators assigned to a mineral products plant, tracking staffing and shift assignments.';
-    displayName: 'Mineral Plant Crew';
+    objectSet: Isco8114CrosswalkEdge.ObjectSet;
+    props: Isco8114CrosswalkEdge.Props;
+    linksType: Isco8114CrosswalkEdge.Links;
+    strictProps: Isco8114CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8114CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8114 concepts to external registries.';
+    displayName: 'ISCO-8114 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface MineralPlantCrew extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSchedules: $ObjectMetadata.Link<PlantSchedule, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8114ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,9 @@ export interface MineralPlantCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface MineralPlantCrew extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorCount'
+       *   display name: 'MappingRelation'
        */
-      operatorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface MineralPlantCrew extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MineralPlantCrew';
+    rid: 'ri.Isco8114CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'crewId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MineralPlantCrew = {
+export const Isco8114CrosswalkEdge = {
   type: 'object',
-  apiName: 'MineralPlantCrew',
+  apiName: 'Isco8114CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MineralPlantCrew',
+    rid: 'ri.Isco8114CrosswalkEdge',
   },
-} satisfies MineralPlantCrew & { internalDoNotUseMetadata: { rid: string } } as MineralPlantCrew;
+} satisfies Isco8114CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8114CrosswalkEdge;
